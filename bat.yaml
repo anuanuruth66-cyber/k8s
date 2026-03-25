@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pen
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: pen
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: pen
+          mountPath: /usr/share/nginx
+      volumes:
+      - name: pen
+        configMap:
+          name: bat
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jet
+spec:
+  selector:
+    app: apache-app
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80

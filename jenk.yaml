@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkii
+  labels: 
+    app: jenk
+spec:
+  replicas: 2
+  selector: 
+    matchLabels:
+      app: jenk
+  template:
+    metadata:
+      labels:
+        app: jenk
+    spec:
+      containers:
+      - name: jenkii
+        image: jenkins/jenkins:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: jk-vc
+spec:
+  type: NodePort
+  selector:
+    app: jenk
+  ports:
+    - port: 80
+     
+      targetPort: 8080
+     
+      nodePort: 30111

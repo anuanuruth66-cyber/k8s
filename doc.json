@@ -1,0 +1,10 @@
+{
+  "auths": {
+    "https://index.docker.io/v1/": {
+      "username": "anuruthh",
+      "password": "anu0061**",
+      "email": "anuanuruth66@gmail.com",
+      "auth": "BASE64(YW51cnV0aGg6YW51MDA2MSoq)"
+    }
+  }
+}

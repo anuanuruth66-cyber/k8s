@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rubber
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: rubber
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: rubber
+          mountPath: /usr/share/nginx
+      volumes:
+      - name: rubber
+        configMap:
+          name: ball
+---
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rocket
+spec:
+  selector:
+    app: apache-app
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80

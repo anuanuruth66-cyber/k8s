@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: docc
+  template:
+    metadata:
+      labels:
+        app: docc
+    spec:
+      containers:
+      - name: docc
+        image: anuruthh/nginx-p1
+        ports:
+        - containerPort: 80
+      imagePullSecrets:
+      - name: my-registry-secret

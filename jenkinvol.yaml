@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: jenkins-pod
+spec:
+  containers:
+  - name: jenkins-pod
+    image: jenkins/jenkins
+    ports:
+    - containerPort: 8080
+    volumeMounts:
+    - name: parker
+      mountPath: /var/jenkins_data
+  volumes:
+  - name: parker
+    hostPath:
+        path: /Data/jenkins
+        type: Directory

@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pencil
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: pencil
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: pencil
+          mountPath: /usr/share/nginx
+      volumes:
+      - name: pencil
+        configMap:
+          name: glove
+---
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: plane
+spec:
+  selector:
+    app: apache-app
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80

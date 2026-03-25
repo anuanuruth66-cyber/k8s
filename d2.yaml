@@ -1,0 +1,14 @@
+apiVersion: app/v1
+kind: Deployment
+metadata:
+    name: JK
+    replicas: 3
+templates:
+    metadata:
+         name: jenkin-container
+    spec:
+       containers:
+       `      - name: jenkins
+              image: jenkins/jenkins:latest
+              ports:
+             - containerport: 8080    
